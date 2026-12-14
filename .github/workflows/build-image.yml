@@ -32,7 +32,7 @@ jobs:
         uses: anchore/sbom-action/download-syft@v0
 
       - name: Install Grype
-        uses: anchore/scan-action/download-grype@v0
+        uses: anchore/scan-action/download-grype@v7
 
       - name: Generate SPDX SBOM from the image
         run: syft docker-archive:/tmp/nixstation-image -o spdx-json=sbom.spdx.json
