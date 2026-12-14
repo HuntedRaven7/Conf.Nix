@@ -4,8 +4,8 @@
 
 {
   nix.settings = {
-    max-jobs = 1;
-    cores = 2;
+    max-jobs = 2;
+    cores = 4;
     auto-optimise-store = true;
   };
 
@@ -31,16 +31,16 @@
     slices.nix-build = {
       description = "Nix builds, capped so they cannot starve the desktop";
       sliceConfig = {
-        MemoryHigh = "6G";
-        MemoryMax = "8G";
+        MemoryHigh = "10G";
+        MemoryMax = "12G";
       };
     };
 
     services.nix-daemon.serviceConfig = {
       Slice = "nix-build.slice";
-      Nice = 10;
+      Nice = 5;
       IOSchedulingClass = "best-effort";
-      IOSchedulingPriority = lib.mkForce 7;
+      IOSchedulingPriority = lib.mkForce 5;
     };
   };
 }

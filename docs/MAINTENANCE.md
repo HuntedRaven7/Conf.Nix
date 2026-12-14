@@ -155,8 +155,9 @@ The installed `/etc/nixos/configuration.nix` does not yet contain this repo's
 build limits. Copy `docs/snippets/nix-build-limits.nix` to
 `/etc/nixos/nix-build-limits.nix`, add `./nix-build-limits.nix` to the imports
 list in `configuration.nix`, and apply it once with plain `nixos-rebuild
-switch` before doing the large flake switch. This limits builds to one job,
-two cores, an 8 GiB memory cap, enables zram, and creates a 16 GiB `/swapfile`.
+switch` before doing the large flake switch. This limits builds to two jobs,
+four cores each, a 12 GiB memory cap, enables zram, and creates a 16 GiB
+`/swapfile`.
 
 ## Rollback
 
