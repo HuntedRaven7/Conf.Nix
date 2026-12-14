@@ -1,7 +1,8 @@
 { self, lib, ... }:
 
 {
-  perSystem = { system, pkgs, ... }:
+  perSystem =
+    { system, pkgs, ... }:
     lib.optionalAttrs (system == "x86_64-linux") {
       apps.syft = {
         type = "app";
@@ -29,7 +30,10 @@
           contents = [ toplevel ];
 
           config = {
-            Cmd = [ "${toplevel}/bin/switch-to-configuration" "boot" ];
+            Cmd = [
+              "${toplevel}/bin/switch-to-configuration"
+              "boot"
+            ];
             Env = [ "PATH=${toplevel}/sw/bin" ];
           };
         };

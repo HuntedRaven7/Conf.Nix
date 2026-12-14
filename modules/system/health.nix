@@ -31,6 +31,7 @@
 
         btrfs-scrub = {
           description = "Scrub mounted btrfs filesystems";
+          onFailure = [ "alert-failure-backup.service" ];
           serviceConfig.Type = "oneshot";
           script = ''
             for mnt in / /home /nix; do
@@ -41,6 +42,7 @@
 
         btrfs-balance = {
           description = "Rebalance btrfs block groups";
+          onFailure = [ "alert-failure-backup.service" ];
           serviceConfig.Type = "oneshot";
           script = ''
             ${lib.getExe' pkgs.btrfs-progs "btrfs"} balance start -dusage=5 -musage=5 /
@@ -51,6 +53,7 @@
         # valid btrfs send target. Snapshot / and /home, not /nix.
         btrfs-snapshot = {
           description = "Create read-only btrfs snapshots";
+          onFailure = [ "alert-failure-backup.service" ];
           serviceConfig.Type = "oneshot";
           script = ''
             set -euo pipefail

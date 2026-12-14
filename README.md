@@ -37,6 +37,8 @@ The layout follows the dendritic style: small modules under `modules/` expose
   `sops-nix` without committing it.
 - Secrets use `sops-nix`; keys are expected at
   `~/.config/sops/age/keys.txt` and are never committed.
+- Failed upgrades/backups send an alert. Put a webhook URL in the sops secret
+  `/run/secrets/alert-webhook-url`; if it is absent, alerts no-op.
 
 ## User tooling
 
@@ -83,7 +85,22 @@ not need to be a flake input.
 - `.github/workflows/checks.yml` runs `nix flake check`, `statix`, `deadnix`,
   `actionlint`, and `zizmor`.
 - Dependabot keeps GitHub Actions pinned updates flowing in.
-- No Cachix action, token, or private binary cache is configured in CI.
+- `pr-diff.yml` comments an `nvd` closure diff on flake-lock PRs.
+- No Cachix/GHCR action, token, or private binary cache is configured.
+
+## GitHub settings
+
+Enable branch protection on `main` and require these checks before merge:
+
+- `nix flake check`
+- `statix`
+- `deadnix`
+- `nixfmt`
+- `actionlint`
+- `zizmor`
+
+Also enable **Allow auto-merge** so the flake-lock updater can merge its own
+PR after checks pass.
 
 ## Usage
 

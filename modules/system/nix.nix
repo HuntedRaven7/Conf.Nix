@@ -18,9 +18,15 @@
     };
 
     nix.settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       auto-optimise-store = true;
-      trusted-users = [ "root" "quinn" ];
+      trusted-users = [
+        "root"
+        "quinn"
+      ];
 
       # Read-only public cache for Umbriel. CI does not use this.
       extra-substituters = [ "https://noctalia.cachix.org" ];

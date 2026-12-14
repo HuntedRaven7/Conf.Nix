@@ -23,9 +23,14 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: nix flake check
-        run: nix flake check --print-build-logs
+        run: nix flake check --all-systems --print-build-logs
 
       # Generated hardware-configuration.nix is intentionally excluded.
+      - name: nixfmt
+        run: |
+          mapfile -t files < <(git ls-files '*.nix' | grep -v '^hardware/nixstation-0/hardware-configuration.nix$')
+          nix run nixpkgs#nixfmt -- --check "${files[@]}"
+
       - name: statix
         run: nix run nixpkgs#statix -- check . -i 'hardware/nixstation-0/hardware-configuration.nix'
 

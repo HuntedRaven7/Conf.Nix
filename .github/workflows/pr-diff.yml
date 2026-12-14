@@ -1,0 +1,68 @@
+name: PR closure diff
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  diff:
+    if: startsWith(github.event.pull_request.head.ref, 'automation/flake-lock/') || contains(github.event.pull_request.title, 'flake.lock')
+    runs-on: ubuntu-latest
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Build base and head closures
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "$BASE_SHA"
+          nix build --out-link /tmp/base "git+file://$PWD?rev=$BASE_SHA#nixosConfigurations.nixstation-0.config.system.build.toplevel"
+          nix build --out-link /tmp/head ".#nixosConfigurations.nixstation-0.config.system.build.toplevel"
+          nix run nixpkgs#nvd -- diff --color never /tmp/base /tmp/head > diff.txt || true
+
+      - name: Comment diff on PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          marker='<!-- nvd-diff -->'
+          {
+            echo "$marker"
+            echo "### NixOS closure diff"
+            echo '```text'
+            if [ -s diff.txt ]; then
+              cat diff.txt
+            else
+              echo "No package changes."
+            fi
+            echo '```'
+          } > body.md
+
+          existing=$(
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
+              --jq "[.[] | select(.body | contains(\"$marker\")) | .id][0] // \"\""
+          )
+
+          if [ -n "$existing" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" \
+              -F body="$(cat body.md)"
+          else
+            gh pr comment "$PR_NUMBER" --body-file body.md
+          fi
