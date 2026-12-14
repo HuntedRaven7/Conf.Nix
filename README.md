@@ -18,9 +18,9 @@ Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
   `mutableUsers = true` keeps it across rebuilds; passwordless sudo remains
   enabled for the `wheel` group.
 - GNOME Keyring is enabled and wired into SDDM/PAM. Manual logins can unlock
-  the keyring with the login password. SDDM autologin does not pass a password
-  to PAM, so silent unlock still requires an empty-password login keyring or a
-  separate secret-based unlock hook.
+  the keyring with the login password. SDDM autologin uses a local unlock hook
+  that reads `/run/secrets/gnome-keyring-password`; the service no-ops if that
+  secret is absent. The password is never stored in git.
 - Interactive shell is bash with Starship, bat/fzf previewing, zoxide, atuin,
   and a compact Git/Ghostty config.
 

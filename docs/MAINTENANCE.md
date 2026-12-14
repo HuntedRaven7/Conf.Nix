@@ -115,6 +115,11 @@ Other secrets use `sops-nix`, but no actual secrets are committed.
 
 - Age key on the machine: `/home/quinn/.config/sops/age/keys.txt`
 - Alert webhook secret path: `/run/secrets/alert-webhook-url`
+- Keyring password path: `/run/secrets/gnome-keyring-password`
+
+To enable silent keyring unlock after autologin, add a sops secret named
+`gnome-keyring-password` with `owner = "quinn"` and `mode = "0400"`. The
+unlock hook reads that file and exits harmlessly when it is absent.
 
 The alert webhook is optional. If the file is absent, the alert units log and
 exit successfully.

@@ -20,9 +20,10 @@ It is not a server configuration. Server hosts are intentionally deferred.
   keeps it across rebuilds.
 - SDDM automatically logs in `quinn`.
 - GNOME Keyring is started through PAM so Flatpak portals and apps can use the
-  Secret Service. Manual logins can unlock it with the login password. SDDM
-  autologin does not pass a password to PAM, so silent unlock requires an
-  empty-password login keyring or a separate secret-based unlock hook.
+  Secret Service. Manual logins unlock it with the login password. SDDM
+  autologin uses a local unlock hook that reads
+  `/run/secrets/gnome-keyring-password`; if the secret is missing, the hook
+  does nothing and the keyring may still prompt.
 - The default shell is bash, configured through Home Manager with Starship,
   bat, fzf, zoxide, and atuin.
 - `quinn` is in `wheel`, `networkmanager`, `docker`, `libvirtd`, `kvm`,
