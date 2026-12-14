@@ -99,7 +99,8 @@ No Cachix, GHCR, or other private binary cache is configured.
 
 ## Secrets
 
-No secrets are committed.
+No secrets are committed. The sops secret definitions are scaffolded but
+commented out, so a normal rebuild does not require encrypted secrets.
 
 - Age private keys stay on the machine.
 - NetBird setup keys are not stored.

@@ -66,7 +66,8 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
   `netbird up` or `netbird-ui`; a setup key can later be supplied through
   `sops-nix` without committing it.
 - Secrets use `sops-nix`; keys are expected at
-  `~/.config/sops/age/keys.txt` and are never committed.
+  `~/.config/sops/age/keys.txt` and are never committed. The secret definitions
+  are currently commented out so rebuilds do not require encrypted secrets yet.
 - Failed upgrades/backups send an alert. Put a webhook URL in the sops secret
   `/run/secrets/alert-webhook-url`; if it is absent, alerts no-op.
 

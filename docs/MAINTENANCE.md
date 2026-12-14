@@ -118,13 +118,17 @@ Other secrets use `sops-nix`, but no actual secrets are committed.
 - Keyring password path: `/run/secrets/gnome-keyring-password`
 - Restic password path: `/run/secrets/restic-password`
 
-`secrets/nixstation-0.sops.yaml` is a committed placeholder. Before deploying
-secrets, encrypt it with `sops` using the age recipient for
-`/home/quinn/.config/sops/age/keys.txt`, then set `sops.validateSopsFiles =
-true`. Do not commit plaintext values.
+`secrets/nixstation-0.sops.yaml` is a committed placeholder. The sops secret
+block in `modules/security/secrets.nix` is intentionally commented out so a
+normal rebuild does not require encrypted secrets.
+
+Before enabling secrets, encrypt the placeholder with `sops` using the age
+recipient for `/home/quinn/.config/sops/age/keys.txt`, uncomment the block in
+`modules/security/secrets.nix`, set `sops.validateSopsFiles = true`, and
+rebuild. Do not commit plaintext values.
 
 The keyring unlock hook and restic backup service read their secrets from
-`/run/secrets` and exit harmlessly when a secret is missing.
+`/run/secrets` and exit harmlessly while those secrets are absent.
 
 Daily restic backups land in `/mnt/hd/backups/nixstation-0`. Check them with:
 
