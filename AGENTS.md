@@ -29,8 +29,9 @@ unstable.
 
 - Do not commit passwords, hashed passwords, SSH private keys, age secret
   keys, API tokens, NetBird setup keys, or webhook URLs.
-- `quinn` has no password in this repo. Keep autologin working via SDDM and do
-  not add `initialPassword`/`hashedPassword`.
+- `quinn` has a password set out-of-band with `passwd quinn`, but it must never
+  be in this repo. Keep `users.mutableUsers = true` so the password survives
+  rebuilds, and do not add `initialPassword`/`hashedPassword`.
 - Do not enable Podman's `dockerCompat`; Docker and Podman must coexist without
   a Podman `docker` alias.
 - Do not add a Cachix, GHCR, or other private binary cache. CI intentionally

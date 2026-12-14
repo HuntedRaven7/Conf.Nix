@@ -3,10 +3,9 @@
     programs.bash.enable = true;
 
     users = {
-      mutableUsers = false;
-
-      # quinn is passwordless and intentionally has no SSH key in this repo.
-      allowNoPasswordLogin = true;
+      # quinn's password is set out-of-band with `passwd quinn`, not in this
+      # repo. mutableUsers keeps that password across rebuilds.
+      mutableUsers = true;
 
       users.quinn = {
         isNormalUser = true;
@@ -15,8 +14,8 @@
         createHome = true;
         shell = pkgs.bash;
 
-        # Deliberately no initialPassword/hashedPassword. SDDM autologin uses
-        # its own passwordless PAM stack; do not bake a password into the repo.
+        # Deliberately no initialPassword/hashedPassword here. Set the password
+        # on the machine after installation and never commit it.
         extraGroups = [
           "wheel"
           "networkmanager"

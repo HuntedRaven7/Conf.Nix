@@ -106,7 +106,12 @@ present and are not secrets, but they are visible in this public repo.
 
 ## Secrets
 
-Secrets use `sops-nix`, but no actual secrets are committed.
+The `quinn` account password is set on the machine with `passwd quinn` and is
+not stored in git. `users.mutableUsers = true` is required so rebuilds do not
+overwrite it. Do not add `initialPassword`, `hashedPassword`, or a hash file to
+the repository.
+
+Other secrets use `sops-nix`, but no actual secrets are committed.
 
 - Age key on the machine: `/home/quinn/.config/sops/age/keys.txt`
 - Alert webhook secret path: `/run/secrets/alert-webhook-url`
