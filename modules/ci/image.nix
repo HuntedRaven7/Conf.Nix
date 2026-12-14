@@ -25,6 +25,9 @@
           name = "nixstation-0";
           tag = rev;
 
+          # Syft's docker-archive source expects an uncompressed tar.
+          compressor = "none";
+
           # This is a scan-only image of the NixOS system closure; it is not
           # meant to be booted as a normal container.
           contents = [ toplevel ];
