@@ -58,7 +58,9 @@ jobs:
               --body "Automated update of \`flake.lock\`. This PR is merged automatically."
           )
 
-          # Requires "Allow auto-merge" in repository settings. If branch
-          # protection requires human approvals, allow Actions to bypass or
-          # configure an approval rule for this bot.
-          gh pr merge --squash --auto "$pr"
+          # With required checks, enable auto-merge so it lands once green.
+          # Without branch protection GitHub rejects auto-merge on a clean PR,
+          # so merge it directly in that case.
+          if ! gh pr merge --squash --auto "$pr"; then
+            gh pr merge --squash "$pr"
+          fi
