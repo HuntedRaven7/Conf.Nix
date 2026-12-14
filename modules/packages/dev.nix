@@ -6,15 +6,25 @@
         (with pkgs; [
           clang
           cmake
+          devenv
           direnv
           gcc
           gnumake
+          gopls
+          jdt-language-server
           just
+          libclang
           meson
           nix-direnv
           nixfmt
           ninja
+          openjdk
           pkg-config
+          ruby
+          ruby-lsp
+          rust-analyzer
+          zls
+          zig
         ])
         ++ (with pkgsUnstable; [
           atuin

@@ -25,6 +25,12 @@ wlogout, OBS, Steam/gaming, and MCP-NixOS config. Ghostty is managed through
 Home Manager; reference modules like Kitty, Otter Launcher, Omnisearch,
 Wpaperd, Way-Edges, and Woomer were skipped because they need extra inputs or
 compositor-specific configuration.
+
+From MD-2016/dotfiles we took the useful generic pieces: Avahi/mDNS, libvirt
+with virt-manager, broader language tooling and LSPs, Wayland-friendly
+environment variables, Wi-Fi powersave off, key-only SSH with root login
+disabled, and a few shell aliases. We skipped its compositor stacks, Firefox
+theme/policies, custom Nixvim setup, and machine-specific scripts.
 - `quickshell` follows `nixpkgs-unstable` so its Qt/system dependencies match
   the unstable package set it is installed from.
 - `umbriel` deliberately keeps its own upstream `nixpkgs` pin so the upstream

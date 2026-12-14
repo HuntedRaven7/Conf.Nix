@@ -9,7 +9,10 @@
     shellAliases = {
       ll = "eza -lah";
       lg = "lazygit";
-      nrb = "nh os switch --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0";
+      top = "htop";
+      ff = "fastfetch";
+      nhs = "nh os switch --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0";
+      nrb = "nhs";
     };
     initContent = ''
       eval "$(zoxide init zsh)"

@@ -22,6 +22,7 @@
           "wheel"
           "networkmanager"
           "docker"
+          "libvirtd"
           "kvm"
           "audio"
           "video"

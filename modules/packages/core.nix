@@ -6,6 +6,7 @@
       bat
       curl
       eza
+      fastfetch
       fd
       fzf
       git
@@ -14,6 +15,7 @@
       htop
       btop
       jq
+      micro
       openssh
       openssl
       rsync

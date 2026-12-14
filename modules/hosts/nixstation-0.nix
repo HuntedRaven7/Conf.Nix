@@ -13,11 +13,14 @@
       # Generic system modules.
       nix
       users
+      environment
+      avahi
       packagesCore
       packagesDev
       packagesAgents
       packagesMedia
       containers
+      libvirt
       updates
       health
       alerts
@@ -43,7 +46,10 @@
       # Host-specific settings.
       {
         networking.hostName = "nixstation-0";
-        networking.networkmanager.enable = true;
+        networking.networkmanager = {
+          enable = true;
+          wifi.powersave = false;
+        };
 
         boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
@@ -56,7 +62,10 @@
 
         services.openssh = {
           enable = true;
-          settings.PasswordAuthentication = false;
+          settings = {
+            PasswordAuthentication = false;
+            PermitRootLogin = "no";
+          };
         };
         system.stateVersion = "26.11";
       }
