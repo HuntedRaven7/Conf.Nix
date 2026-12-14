@@ -28,7 +28,7 @@
     nh.url = "github:nix-community/nh";
 
     home-manager = {
-      url = "github:nix-community/home-manager/nixos-26.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -39,6 +39,6 @@
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-    imports = [ inputs.import-tree ./modules ];
+    imports = [ (inputs.import-tree ./modules) ];
   };
 }

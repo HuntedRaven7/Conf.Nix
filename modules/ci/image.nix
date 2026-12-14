@@ -3,6 +3,18 @@
 {
   perSystem = { system, pkgs, ... }:
     lib.optionalAttrs (system == "x86_64-linux") {
+      apps.syft = {
+        type = "app";
+        program = lib.getExe pkgs.syft;
+        meta.description = "Generate SBOMs from the CI image";
+      };
+
+      apps.grype = {
+        type = "app";
+        program = lib.getExe pkgs.grype;
+        meta.description = "Scan SBOMs for CVEs";
+      };
+
       packages.image =
         let
           toplevel = self.nixosConfigurations.nixstation-0.config.system.build.toplevel;

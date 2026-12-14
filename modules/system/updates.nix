@@ -22,35 +22,39 @@
       flags = [ "--no-update-lock-file" ];
     };
 
-    systemd.services.nixos-upgrade.preStart = lib.mkIf (!isNixstation) ''
-      ${gitPull} || true
-    '';
+    systemd = {
+      services = {
+        nixos-upgrade.preStart = lib.mkIf (!isNixstation) ''
+          ${gitPull} || true
+        '';
 
-    # nixstation-0 gets updates from the boot pull instead of the nightly
-    # timer. The first unit only refreshes flake.lock as quinn, so the repo
-    # does not become root-owned.
-    systemd.services.nixstation-lock-pull = lib.mkIf isNixstation {
-      description = "Pull the auto-merged flake.lock on boot";
-      wantedBy = [ "multi-user.target" ];
-      wants = [ "network-online.target" ];
-      after = [ "network-online.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        User = "quinn";
-        ExecStart = gitPull;
+        # nixstation-0 gets updates from the boot pull instead of the nightly
+        # timer. The first unit only refreshes flake.lock as quinn, so the
+        # repo does not become root-owned.
+        nixstation-lock-pull = lib.mkIf isNixstation {
+          description = "Pull the auto-merged flake.lock on boot";
+          wantedBy = [ "multi-user.target" ];
+          wants = [ "network-online.target" ];
+          after = [ "network-online.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            User = "quinn";
+            ExecStart = gitPull;
+          };
+        };
+
+        nixstation-boot-switch = lib.mkIf isNixstation {
+          description = "Switch nixstation-0 to the pulled flake.lock";
+          wantedBy = [ "multi-user.target" ];
+          wants = [ "network-online.target" ];
+          requires = [ "nixstation-lock-pull.service" ];
+          after = [ "network-online.target" "nixstation-lock-pull.service" ];
+          serviceConfig.Type = "oneshot";
+          script = ''
+            ${nh} os switch --no-update-lock-file --flake path:${repoPath}#nixstation-0
+          '';
+        };
       };
-    };
-
-    systemd.services.nixstation-boot-switch = lib.mkIf isNixstation {
-      description = "Switch nixstation-0 to the pulled flake.lock";
-      wantedBy = [ "multi-user.target" ];
-      wants = [ "network-online.target" ];
-      requires = [ "nixstation-lock-pull.service" ];
-      after = [ "network-online.target" "nixstation-lock-pull.service" ];
-      serviceConfig.Type = "oneshot";
-      script = ''
-        ${nh} os switch --no-update-lock-file --flake path:${repoPath}#nixstation-0
-      '';
     };
   };
 }

@@ -2,6 +2,8 @@
 
 {
   flake.nixosModules.nix = {
+    nixpkgs.config.allowUnfree = true;
+
     nixpkgs.overlays = [
       inputs.nh.overlays.default
       inputs.mcp-nixos.overlays.default

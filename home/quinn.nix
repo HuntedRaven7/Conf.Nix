@@ -30,7 +30,7 @@
       lg = "lazygit";
       nrb = "nh os switch --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0";
     };
-    initExtra = ''
+    initContent = ''
       eval "$(zoxide init zsh)"
       eval "$(atuin init zsh)"
     '';
