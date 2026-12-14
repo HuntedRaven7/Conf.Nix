@@ -27,7 +27,6 @@
           zig
         ])
         ++ (with pkgsUnstable; [
-          atuin
           cargo
           deadnix
           delta
@@ -46,7 +45,6 @@
           statix
           uv
           yazi
-          zoxide
         ]);
     };
 }

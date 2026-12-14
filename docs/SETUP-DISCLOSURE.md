@@ -18,6 +18,8 @@ It is not a server configuration. Server hosts are intentionally deferred.
 - No password or password hash for `quinn` is stored in this repository.
 - SDDM automatically logs in `quinn`.
 - `users.allowNoPasswordLogin = true` is required because no password is set.
+- The default shell is bash, configured through Home Manager with Starship,
+  bat, fzf, zoxide, and atuin.
 - `quinn` is in `wheel`, `networkmanager`, `docker`, `libvirtd`, `kvm`,
   `audio`, and `video`.
 - Passwordless sudo is enabled for `wheel`.

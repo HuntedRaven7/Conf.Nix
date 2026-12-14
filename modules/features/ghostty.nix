@@ -2,20 +2,23 @@
   flake.nixosModules.ghostty = {
     home-manager.users.quinn.programs.ghostty = {
       enable = true;
-      enableZshIntegration = true;
+      enableBashIntegration = true;
       settings = {
         theme = "catppuccin-mocha";
         "font-family" = "JetBrainsMono Nerd Font";
         "font-size" = 11;
-        "background-opacity" = 0.92;
+        "window-padding-x" = 14;
+        "window-padding-y" = 14;
         "confirm-close-surface" = false;
-        "mouse-scroll" = false;
-        "shell-integration-features" = "cursor,sudo,title";
+        "mouse-scroll-multiplier" = 0.95;
+        "cursor-style" = "block";
+        "cursor-style-blink" = false;
+        "shell-integration-features" = "no-cursor,ssh-env";
         keybind = [
           "ctrl+shift+enter=new_tab"
           "ctrl+shift+w=close_surface"
-          "ctrl+shift+left=goto_split:left"
-          "ctrl+shift+right=goto_split:right"
+          "shift+insert=paste_from_clipboard"
+          "control+insert=copy_to_clipboard"
         ];
       };
       systemd.enable = true;

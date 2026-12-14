@@ -3,12 +3,10 @@
     environment.systemPackages = with pkgs; [
       nh
 
-      bat
       curl
       eza
       fastfetch
       fd
-      fzf
       git
       git-lfs
       gnupg

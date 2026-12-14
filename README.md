@@ -15,6 +15,8 @@ Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
 - `nixstation-0` — desktop/workstation. Boots into an Umbriel Wayland session
   as `quinn` via SDDM autologin. `quinn` has no password configured in this
   repo; passwordless sudo is enabled for the `wheel` group.
+- Interactive shell is bash with Starship, bat/fzf previewing, zoxide, atuin,
+  and a compact Git/Ghostty config.
 
 ## Package sets
 
@@ -60,8 +62,9 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 
 ## User tooling
 
-Home Manager manages `quinn`'s shell, git config, Ghostty config, and aliases.
-CLI tools are installed from the package modules under `modules/packages/`.
+Home Manager manages `quinn`'s bash config, Starship, bat, fzf, zoxide, atuin,
+git config, Ghostty config, and aliases. Other CLI tools are installed from
+the package modules under `modules/packages/`.
 
 ## Containers and agents
 

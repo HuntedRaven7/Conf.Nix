@@ -1,6 +1,6 @@
 {
   flake.nixosModules.users = { pkgs, ... }: {
-    programs.zsh.enable = true;
+    programs.bash.enable = true;
 
     users = {
       mutableUsers = false;
@@ -13,8 +13,7 @@
         description = "Quinn";
         home = "/home/quinn";
         createHome = true;
-        shell = pkgs.zsh;
-        ignoreShellProgramCheck = true;
+        shell = pkgs.bash;
 
         # Deliberately no initialPassword/hashedPassword. SDDM autologin uses
         # its own passwordless PAM stack; do not bake a password into the repo.
@@ -30,7 +29,5 @@
       };
     };
 
-    # There is no password for quinn in this config, so wheel stays usable.
-    security.sudo.wheelNeedsPassword = false;
   };
 }

@@ -58,7 +58,7 @@
         # Turn on the microcode update requested by the generated config.
         hardware.enableRedistributableFirmware = true;
 
-        time.timeZone = "Etc/UTC";
+        time.timeZone = "America/Toronto";
         i18n.defaultLocale = "en_US.UTF-8";
 
         services.openssh = {

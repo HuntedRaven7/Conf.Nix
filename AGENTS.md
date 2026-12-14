@@ -40,6 +40,8 @@ unstable.
   pinned by `flake.lock`. Do not add `inputs.nixpkgs.follows` for Umbriel
   unless intentionally giving up upstream cache alignment.
 - Quickshell must continue following `nixpkgs-unstable`.
+- `quinn`'s interactive shell is bash. Do not reintroduce zsh config unless
+  explicitly requested.
 
 ## Adding things
 
