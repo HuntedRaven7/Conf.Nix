@@ -17,6 +17,9 @@ It is not a server configuration. Server hosts are intentionally deferred.
 - User `quinn` is created as a normal user.
 - No password or password hash for `quinn` is stored in this repository.
 - SDDM automatically logs in `quinn`.
+- GNOME Keyring is started through PAM during autologin so Flatpak portals and
+  apps can use the Secret Service. Because autologin has no password, the login
+  keyring must use an empty password or it will still prompt separately.
 - `users.allowNoPasswordLogin = true` is required because no password is set.
 - The default shell is bash, configured through Home Manager with Starship,
   bat, fzf, zoxide, and atuin.

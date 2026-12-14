@@ -15,6 +15,9 @@ Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
 - `nixstation-0` — desktop/workstation. Boots into an Umbriel Wayland session
   as `quinn` via SDDM autologin. `quinn` has no password configured in this
   repo; passwordless sudo is enabled for the `wheel` group.
+- GNOME Keyring is enabled and wired into SDDM autologin. The login keyring
+  must use an empty password for silent unlock, since there is no login
+  password to pass to PAM.
 - Interactive shell is bash with Starship, bat/fzf previewing, zoxide, atuin,
   and a compact Git/Ghostty config.
 

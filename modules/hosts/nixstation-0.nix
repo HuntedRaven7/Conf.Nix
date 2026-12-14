@@ -36,6 +36,7 @@
       umbriel
       quickshell
       sddmAutologin
+      gnomeKeyring
       mediaFonts
       flatpak
       ghostty
