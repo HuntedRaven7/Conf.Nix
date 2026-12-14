@@ -1,0 +1,116 @@
+# Setup Disclosure
+
+This document describes what this repository changes when applied to
+`nixstation-0`, and what it intentionally does not do.
+
+## Scope
+
+Applying this configuration to a machine will configure a NixOS workstation
+named `nixstation-0` with an encrypted Btrfs root, an Umbriel Wayland session,
+SDDM autologin, container runtimes, VM tooling, development tools, and
+automated update/CI workflows.
+
+It is not a server configuration. Server hosts are intentionally deferred.
+
+## Accounts and access
+
+- User `quinn` is created as a normal user.
+- No password or password hash for `quinn` is stored in this repository.
+- SDDM automatically logs in `quinn`.
+- `users.allowNoPasswordLogin = true` is required because no password is set.
+- `quinn` is in `wheel`, `networkmanager`, `docker`, `libvirtd`, `kvm`,
+  `audio`, and `video`.
+- Passwordless sudo is enabled for `wheel`.
+- SSH is enabled with password authentication disabled and root login denied.
+- No SSH public keys are committed.
+
+Security implication: anyone with local console access gets an automated
+desktop session and passwordless sudo through `wheel`. This is intentional for
+this workstation but should not be copied to a server.
+
+## Network and external services
+
+- NetBird runs as a hardened client with routing features enabled. No setup key
+  is committed.
+- Avahi/mDNS is enabled and opens UDP 5353.
+- NetworkManager is enabled with Wi-Fi powersave disabled.
+- fail2ban and AppArmor are enabled.
+- Flatpak apps come from Flathub and Flatpark.
+- Umbriel is built from upstream `main`; its upstream nixpkgs pin is kept.
+- Quickshell is fetched from the upstream git host and follows unstable
+  nixpkgs.
+- Noctalia Cachix is configured as a read-only public substituter for
+  Umbriel artifacts. No private cache credentials are used.
+
+## Updates
+
+- GitHub Actions updates `flake.lock` at 03:00 UTC and opens a PR that is
+  auto-merged after checks.
+- `nixstation-0` pulls that merged lock at boot and switches with `nh`.
+- `nixstation-0` is explicitly excluded from the 03:00 UTC NixOS auto-upgrade
+  timer, so that timer never updates this machine.
+- Host switching always uses `--no-update-lock-file`.
+
+## Storage and maintenance
+
+- Root and `/home` are on encrypted Btrfs.
+- `/nix` is a Btrfs subvolume.
+- `/mnt/ssd` and `/mnt/hd` are mounted by UUID from ext4 filesystems.
+- Daily read-only snapshots of `/` and `/home` are stored under `/.snapshots`.
+- Monthly Btrfs scrub and balance jobs are scheduled.
+- SMART monitoring and fstrim are enabled.
+- Disk UUIDs and LUKS UUIDs are present in the public repository. They are not
+  credentials, but they do describe this machine's disk layout.
+
+## Containers and virtualization
+
+- Docker and Podman are both enabled.
+- `virtualisation.podman.dockerCompat` is disabled; no `docker` alias points to
+  Podman.
+- Podman's Docker socket compatibility is not enabled.
+- Lima, libvirt/QEMU, virt-manager, Docker, and Podman are installed.
+- GPU support for containers is configured through the NVIDIA container
+  toolkit.
+
+## CI and automation
+
+GitHub Actions:
+
+- Builds `.#image`.
+- Generates an SPDX SBOM with Syft.
+- Scans the SBOM with Grype.
+- Uploads SARIF to GitHub code scanning.
+- Upserts a GitHub issue containing the full CVE log.
+- Comments an `nvd` closure diff on flake-lock PRs.
+- Runs Nix, formatting, lint, actionlint, and zizmor checks.
+
+No Cachix, GHCR, or other private binary cache is configured.
+
+## Secrets
+
+No secrets are committed.
+
+- Age private keys stay on the machine.
+- NetBird setup keys are not stored.
+- Alert webhook URL is expected at `/run/secrets/alert-webhook-url`; if absent,
+  alerting no-ops.
+
+## Intentional omissions
+
+- No Noctalia shell.
+- No private binary cache.
+- No server hosts.
+- No committed passwords, SSH keys, setup keys, tokens, or webhook URLs.
+- No Podman-to-Docker alias.
+- No local flake.lock updates by bots on the workstation.
+
+## Applying this configuration
+
+On this machine, the normal command is:
+
+```sh
+nh os switch --no-update-lock-file --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
+```
+
+For first-time installation, replace the generated hardware file with the
+target machine's real `nixos-generate-config` output before installing.

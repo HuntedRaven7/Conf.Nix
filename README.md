@@ -6,6 +6,10 @@ The layout follows the dendritic style: small modules under `modules/` expose
 `flake.nixosModules.<name>`, and the host module composes them into a
 `nixosConfiguration`. CI modules add flake outputs such as `.#image`.
 
+Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
+[docs/](docs/README.md), including the
+[setup disclosure](docs/SETUP-DISCLOSURE.md).
+
 ## Hosts
 
 - `nixstation-0` — desktop/workstation. Boots into an Umbriel Wayland session
@@ -56,9 +60,8 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 
 ## User tooling
 
-Home Manager manages `quinn`'s shell, git config, and CLI tools including
-`atuin`, `zoxide`, `yazi`, `delta`, `helix`, `lazydocker`, `dive`, `nixd`,
-`nil`, `statix`, `deadnix`, `nix-output-monitor`, `nix-diff`, and `nvd`.
+Home Manager manages `quinn`'s shell, git config, Ghostty config, and aliases.
+CLI tools are installed from the package modules under `modules/packages/`.
 
 ## Containers and agents
 
@@ -96,8 +99,8 @@ not need to be a flake input.
 - `.github/workflows/build-image.yml` builds `.#image`, generates an SPDX SBOM
   with Syft, scans the SBOM with Grype, uploads SARIF to code scanning, and
   upserts a GitHub issue containing the full CVE log.
-- `.github/workflows/checks.yml` runs `nix flake check`, `statix`, `deadnix`,
-  `actionlint`, and `zizmor`.
+- `.github/workflows/checks.yml` runs `nix flake check`, `nixfmt`, `statix`,
+  `deadnix`, `actionlint`, and `zizmor`.
 - Dependabot keeps GitHub Actions pinned updates flowing in.
 - `pr-diff.yml` comments an `nvd` closure diff on flake-lock PRs.
 - No Cachix/GHCR action, token, or private binary cache is configured.
