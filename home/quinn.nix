@@ -1,24 +1,5 @@
-{ pkgs, ... }:
-
 {
   home.stateVersion = "26.11";
-
-  home.packages = with pkgs; [
-    atuin
-    deadnix
-    delta
-    dive
-    helix
-    lazydocker
-    nix-diff
-    nix-output-monitor
-    nixd
-    nil
-    nvd
-    statix
-    yazi
-    zoxide
-  ];
 
   programs.zsh = {
     enable = true;

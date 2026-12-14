@@ -17,6 +17,14 @@ The layout follows the dendritic style: small modules under `modules/` expose
 - `nixpkgs` (`nixos-26.11`) is the primary system package set.
 - `nixpkgs-unstable` is exposed to NixOS modules as `pkgsUnstable` and is only
   used where a package is explicitly opted in.
+- Packages are split into focused modules under `modules/packages/`:
+  `core`, `dev`, `agents`, and `media`.
+
+Desktop feature modules under `modules/features/` add Ghostty, wshowkeys,
+wlogout, OBS, Steam/gaming, and MCP-NixOS config. Ghostty is managed through
+Home Manager; reference modules like Kitty, Otter Launcher, Omnisearch,
+Wpaperd, Way-Edges, and Woomer were skipped because they need extra inputs or
+compositor-specific configuration.
 - `quickshell` follows `nixpkgs-unstable` so its Qt/system dependencies match
   the unstable package set it is installed from.
 - `umbriel` deliberately keeps its own upstream `nixpkgs` pin so the upstream

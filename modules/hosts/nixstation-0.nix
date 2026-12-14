@@ -13,8 +13,10 @@
       # Generic system modules.
       nix
       users
-      packagesStable
-      packagesUnstable
+      packagesCore
+      packagesDev
+      packagesAgents
+      packagesMedia
       containers
       updates
       health
@@ -32,6 +34,11 @@
       sddmAutologin
       mediaFonts
       flatpak
+      ghostty
+      wshowkeys
+      wlogout
+      obs
+      gaming
 
       # Host-specific settings.
       {
