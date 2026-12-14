@@ -1,3 +1,110 @@
 # Conf.Nix
 
-hi
+Flake-parts NixOS configuration for `nixstation-0`.
+
+The layout follows the dendritic style: small modules under `modules/` expose
+`flake.nixosModules.<name>`, and the host module composes them into a
+`nixosConfiguration`. CI modules add flake outputs such as `.#image`.
+
+## Hosts
+
+- `nixstation-0` — desktop/workstation. Boots into an Umbriel Wayland session
+  as `quinn` via SDDM autologin. `quinn` has no password configured in this
+  repo; passwordless sudo is enabled for the `wheel` group.
+
+## Package sets
+
+- `nixpkgs` (`nixos-26.11`) is the primary system package set.
+- `nixpkgs-unstable` is exposed to NixOS modules as `pkgsUnstable` and is only
+  used where a package is explicitly opted in.
+- `quickshell` follows `nixpkgs-unstable` so its Qt/system dependencies match
+  the unstable package set it is installed from.
+- `umbriel` deliberately keeps its own upstream `nixpkgs` pin so the upstream
+  Cachix binaries remain usable.
+
+## Hardware and stability
+
+- NVIDIA uses `hardware.nvidia.branch = "latest"` with open kernel modules.
+  Set `hardware.nvidia.open = false` for pre-Turing cards, or `branch =
+  "bleeding_edge"` if you want beta drivers.
+- `earlyoom`, zram, and a capped `nix-build.slice` keep builds/containers from
+  starving the desktop.
+- Btrfs scrub, balance, and daily read-only snapshots of `/` and `/home` are
+  scheduled; snapshots stay on the encrypted btrfs pool.
+- SMART, fstrim, AppArmor, fail2ban, and PipeWire/WirePlumber are enabled.
+- NetBird runs as a hardened client with routing features enabled. Enroll with
+  `netbird up` or `netbird-ui`; a setup key can later be supplied through
+  `sops-nix` without committing it.
+- Secrets use `sops-nix`; keys are expected at
+  `~/.config/sops/age/keys.txt` and are never committed.
+
+## User tooling
+
+Home Manager manages `quinn`'s shell, git config, and CLI tools including
+`atuin`, `zoxide`, `yazi`, `delta`, `helix`, `lazydocker`, `dive`, `nixd`,
+`nil`, `statix`, `deadnix`, `nix-output-monitor`, `nix-diff`, and `nvd`.
+
+## Containers and agents
+
+- Docker and Podman are both enabled.
+- `virtualisation.podman.dockerCompat` is explicitly `false`; no `docker`
+  alias is installed, so real Docker CLI usage is unaffected.
+- `lima-full` provides `limactl` for agent VMs.
+- `mcp-nixos` is installed and a ready-to-paste MCP client config is written to
+  `/etc/nixos/mcp-nixos.json`.
+
+## Flatpaks
+
+`nix-flatpak` manages system Flatpaks declaratively:
+
+- Flathub: `com.discordapp.Discord`
+- Flatpark: `com.openai.ChatGPT`, `com.anthropic.ClaudeDesktop`
+
+The Flatpark input is just its signed `flatpakrepo` URL; the upstream repo does
+not need to be a flake input.
+
+## Updates
+
+- `.github/workflows/update-flake-lock.yml` runs at 03:00 UTC and opens a PR
+  that is auto-merged. Enable **Allow auto-merge** in the repository settings;
+  if branch protection requires approvals, either allow Actions to bypass or
+  add an approval rule for the bot.
+- On `nixstation-0`, `nixstation-lock-pull.service` pulls the merged lock on
+  boot, then `nixstation-boot-switch.service` runs `nh os switch` with
+  `--no-update-lock-file`.
+- The 03:00 UTC NixOS auto-upgrade timer is explicitly disabled on
+  `nixstation-0`, so this machine is never upgraded by that timer.
+
+## CI
+
+- `.github/workflows/build-image.yml` builds `.#image`, generates an SPDX SBOM
+  with Syft, scans the SBOM with Grype, uploads SARIF to code scanning, and
+  upserts a GitHub issue containing the full CVE log.
+- `.github/workflows/checks.yml` runs `nix flake check`, `statix`, `deadnix`,
+  `actionlint`, and `zizmor`.
+- Dependabot keeps GitHub Actions pinned updates flowing in.
+- No Cachix action, token, or private binary cache is configured in CI.
+
+## Usage
+
+```sh
+nix flake check
+nix build .#nixosConfigurations.nixstation-0.config.system.build.toplevel
+nix build .#image
+
+# On the target machine:
+sudo nixos-install --flake git@github.com:HuntedRaven7/Conf.Nix#nixstation-0
+nh os switch --flake .#nixstation-0
+```
+
+Hardware config lives in `hardware/nixstation-0/`. The generated file is
+kept verbatim; extra disks are mounted from `mounts.nix` at `/mnt/ssd` and
+`/mnt/hd` by UUID with `nofail`. Regenerate the hardware file if the disk
+layout changes.
+
+## Why Umbriel stays here
+
+Umbriel is a module input, not a separate repo, because it is only consumed by
+this configuration and already publishes `nixosModules.default`. Split it out
+only if you want to reuse the same compositor setup from multiple independent
+flakes.

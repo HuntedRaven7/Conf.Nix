@@ -1,0 +1,91 @@
+name: Build image, SBOM and CVE report
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  security-events: write
+
+jobs:
+  build-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # No Cachix action/token/cache is configured here on purpose.
+      - name: Build CI image
+        run: nix build --out-link /tmp/nixstation-image .#image
+
+      - name: Install Syft
+        uses: anchore/sbom-action/download-syft@v0
+
+      - name: Install Grype
+        uses: anchore/scan-action/download-grype@v0
+
+      - name: Generate SPDX SBOM from the image
+        run: syft docker-archive:/tmp/nixstation-image -o spdx-json=sbom.spdx.json
+
+      - name: Scan the SBOM for CVEs
+        run: |
+          set -euo pipefail
+          grype sbom:sbom.spdx.json -o json > grype.json
+          grype sbom:sbom.spdx.json -o table > cves.txt || true
+          grype sbom:sbom.spdx.json -o sarif > grype.sarif || true
+
+      - name: Upload SARIF to code scanning
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: grype.sarif
+
+      - name: Upsert GitHub CVE issue
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          count=$(jq '.matches | length' grype.json)
+          title='[Security] nixstation-0 image CVE report'
+          existing=$(
+            gh issue list \
+              --state open \
+              --search "in:title \"${title}\"" \
+              --limit 1 \
+              --json number \
+              --jq '.[0].number // ""'
+          )
+
+          if [ "$count" -eq 0 ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --comment "No CVEs in the latest SBOM scan."
+            fi
+            exit 0
+          fi
+
+          {
+            echo "Updated: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "Commit: ${GITHUB_SHA}"
+            echo
+            echo '```text'
+            cat cves.txt
+            echo '```'
+          } > issue-body.md
+
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file issue-body.md
+          else
+            gh issue create --title "$title" --body-file issue-body.md
+          fi

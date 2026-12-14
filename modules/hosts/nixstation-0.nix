@@ -1,0 +1,58 @@
+{ inputs, self, ... }:
+
+{
+  flake.nixosConfigurations.nixstation-0 = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    specialArgs = { inherit inputs; };
+
+    modules =
+      [
+        ../../hardware/nixstation-0/hardware-configuration.nix
+        ../../hardware/nixstation-0/mounts.nix
+      ]
+      ++ (with self.nixosModules; [
+        # Generic system modules.
+        nix
+        users
+        packagesStable
+        packagesUnstable
+        containers
+        updates
+        health
+        hardening
+        secrets
+        netbird
+        homeManager
+        mcpNixos
+
+        # Hardware and desktop session.
+        nvidia
+        umbriel
+        quickshell
+        sddmAutologin
+        mediaFonts
+        flatpak
+
+        # Host-specific settings.
+        {
+          networking.hostName = "nixstation-0";
+          networking.networkmanager.enable = true;
+
+          boot.loader.systemd-boot.enable = true;
+          boot.loader.efi.canTouchEfiVariables = true;
+
+          # Turn on the microcode update requested by the generated config.
+          hardware.enableRedistributableFirmware = true;
+
+          time.timeZone = "Etc/UTC";
+          i18n.defaultLocale = "en_US.UTF-8";
+
+          services.openssh = {
+            enable = true;
+            settings.PasswordAuthentication = false;
+          };
+          system.stateVersion = "26.11";
+        }
+      ]);
+  };
+}

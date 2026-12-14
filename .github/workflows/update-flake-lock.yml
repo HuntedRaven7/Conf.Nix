@@ -1,0 +1,64 @@
+name: Update flake.lock
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: flake-lock-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Open auto-merged PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- flake.lock; then
+            echo "flake.lock is already current"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          branch="automation/flake-lock/${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git add flake.lock
+          git commit -m "chore(flake): update flake.lock"
+          git push origin "$branch"
+
+          base=$(gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name')
+          pr=$(
+            gh pr create \
+              --base "$base" \
+              --head "$branch" \
+              --title "chore(flake): update flake.lock" \
+              --body "Automated update of \`flake.lock\`. This PR is merged automatically."
+          )
+
+          # Requires "Allow auto-merge" in repository settings. If branch
+          # protection requires human approvals, allow Actions to bypass or
+          # configure an approval rule for this bot.
+          gh pr merge --squash --auto "$pr"

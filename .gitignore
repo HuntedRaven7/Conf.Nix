@@ -1,0 +1,13 @@
+result
+result-*
+*.backup
+.direnv
+
+# Local secrets/keys. Public sops config can still be committed explicitly.
+/secrets/
+*.key
+*.pem
+keys.txt
+*.agekey
+.env
+*.env
