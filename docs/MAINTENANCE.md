@@ -139,6 +139,15 @@ GitHub repository settings expected:
 - Auto-merge is enabled.
 - Branch protection requires the checks listed in the root README.
 
+## Before the first flake rebuild
+
+The installed `/etc/nixos/configuration.nix` does not yet contain this repo's
+build limits. Copy `docs/snippets/nix-build-limits.nix` to
+`/etc/nixos/nix-build-limits.nix`, add `./nix-build-limits.nix` to the imports
+list in `configuration.nix`, and apply it once with plain `nixos-rebuild
+switch` before doing the large flake switch. This limits builds to one job,
+two cores, and an 8 GiB memory cap.
+
 ## Rollback
 
 On the machine:

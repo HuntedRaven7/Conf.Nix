@@ -11,23 +11,29 @@
       };
     };
 
-    # Keep Nix builds from starving the desktop/container workloads.
+    # Keep Nix builds from starving the desktop/container workloads. This
+    # machine has 16 GiB RAM and no swap, so be conservative.
     nix.settings = {
-      max-jobs = 2;
-      cores = 4;
+      max-jobs = 1;
+      cores = 2;
     };
 
     systemd = {
       slices.nix-build = {
         description = "Nix builds, capped so they cannot starve the desktop";
         sliceConfig = {
-          MemoryHigh = "8G";
-          MemoryMax = "12G";
+          MemoryHigh = "6G";
+          MemoryMax = "8G";
         };
       };
 
       services = {
-        nix-daemon.serviceConfig.Slice = "nix-build.slice";
+        nix-daemon.serviceConfig = {
+          Slice = "nix-build.slice";
+          Nice = 10;
+          IOSchedulingClass = "best-effort";
+          IOSchedulingPriority = lib.mkForce 7;
+        };
 
         btrfs-scrub = {
           description = "Scrub mounted btrfs filesystems";
