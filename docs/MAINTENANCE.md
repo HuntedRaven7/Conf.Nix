@@ -146,7 +146,7 @@ build limits. Copy `docs/snippets/nix-build-limits.nix` to
 `/etc/nixos/nix-build-limits.nix`, add `./nix-build-limits.nix` to the imports
 list in `configuration.nix`, and apply it once with plain `nixos-rebuild
 switch` before doing the large flake switch. This limits builds to one job,
-two cores, and an 8 GiB memory cap.
+two cores, an 8 GiB memory cap, enables zram, and creates a 16 GiB `/swapfile`.
 
 ## Rollback
 

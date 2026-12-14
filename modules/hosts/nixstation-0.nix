@@ -8,6 +8,7 @@
     modules = [
       ../../hardware/nixstation-0/hardware-configuration.nix
       ../../hardware/nixstation-0/mounts.nix
+      ../../hardware/nixstation-0/swap.nix
     ]
     ++ (with self.nixosModules; [
       # Generic system modules.

@@ -45,8 +45,8 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 - NVIDIA uses `hardware.nvidia.branch = "latest"` with open kernel modules.
   Set `hardware.nvidia.open = false` for pre-Turing cards, or `branch =
   "bleeding_edge"` if you want beta drivers.
-- `earlyoom`, zram, and a capped `nix-build.slice` keep builds/containers from
-  starving the desktop.
+- `earlyoom`, zram, a 16 GiB `/swapfile`, and a capped `nix-build.slice` keep
+  builds/containers from starving the desktop.
 - Btrfs scrub, balance, and daily read-only snapshots of `/` and `/home` are
   scheduled; snapshots stay on the encrypted btrfs pool.
 - SMART, fstrim, AppArmor, fail2ban, and PipeWire/WirePlumber are enabled.
@@ -133,8 +133,8 @@ nh os switch --flake .#nixstation-0
 
 Hardware config lives in `hardware/nixstation-0/`. The generated file is
 kept verbatim; extra disks are mounted from `mounts.nix` at `/mnt/ssd` and
-`/mnt/hd` by UUID with `nofail`. Regenerate the hardware file if the disk
-layout changes.
+`/mnt/hd` by UUID with `nofail`, and swap is defined in `swap.nix`. Regenerate
+the hardware file if the disk layout changes.
 
 ## Why Umbriel stays here
 
