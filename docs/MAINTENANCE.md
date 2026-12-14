@@ -116,10 +116,25 @@ Other secrets use `sops-nix`, but no actual secrets are committed.
 - Age key on the machine: `/home/quinn/.config/sops/age/keys.txt`
 - Alert webhook secret path: `/run/secrets/alert-webhook-url`
 - Keyring password path: `/run/secrets/gnome-keyring-password`
+- Restic password path: `/run/secrets/restic-password`
 
-To enable silent keyring unlock after autologin, add a sops secret named
-`gnome-keyring-password` with `owner = "quinn"` and `mode = "0400"`. The
-unlock hook reads that file and exits harmlessly when it is absent.
+`secrets/nixstation-0.sops.yaml` is a committed placeholder. Before deploying
+secrets, encrypt it with `sops` using the age recipient for
+`/home/quinn/.config/sops/age/keys.txt`, then set `sops.validateSopsFiles =
+true`. Do not commit plaintext values.
+
+The keyring unlock hook and restic backup service read their secrets from
+`/run/secrets` and exit harmlessly when a secret is missing.
+
+Daily restic backups land in `/mnt/hd/backups/nixstation-0`. Check them with:
+
+```sh
+sudo RESTIC_PASSWORD_FILE=/run/secrets/restic-password \
+  restic -r /mnt/hd/backups/nixstation-0 snapshots
+```
+
+The weekly systemd hardening report is at
+`/var/log/systemd-hardening-audit.json`.
 
 The alert webhook is optional. If the file is absent, the alert units log and
 exit successfully.

@@ -36,6 +36,16 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    lazy-vim = {
+      url = "github:LazyVim/LazyVim";
+      flake = false;
+    };
+
+    lazy-nvim-source = {
+      url = "github:folke/lazy.nvim";
+      flake = false;
+    };
   };
 
   outputs =

@@ -5,6 +5,9 @@ result-*
 
 # Local secrets/keys. Public sops config can still be committed explicitly.
 /secrets/
+!/secrets/
+/secrets/*
+!/secrets/nixstation-0.sops.yaml
 *.key
 *.pem
 keys.txt

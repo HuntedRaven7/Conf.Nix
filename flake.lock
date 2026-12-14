@@ -93,6 +93,38 @@
         "type": "github"
       }
     },
+    "lazy-nvim-source": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1765971162,
+        "narHash": "sha256-5A4kducPwKb5fKX4oSUFvo898P0dqfsqqLxFaXBsbQY=",
+        "owner": "folke",
+        "repo": "lazy.nvim",
+        "rev": "306a05526ada86a7b30af95c5cc81ffba93fef97",
+        "type": "github"
+      },
+      "original": {
+        "owner": "folke",
+        "repo": "lazy.nvim",
+        "type": "github"
+      }
+    },
+    "lazy-vim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796751285,
+        "narHash": "sha256-BjvLQfbcv3Pjxa0n+/vcKqus7b6c/dHpbZqKLFxIF0s=",
+        "owner": "LazyVim",
+        "repo": "LazyVim",
+        "rev": "855de2264b7522ee0946c75127acc2ddca674e1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LazyVim",
+        "repo": "LazyVim",
+        "type": "github"
+      }
+    },
     "mcp-nixos": {
       "inputs": {
         "devshell": "devshell",
@@ -273,6 +305,8 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "lazy-nvim-source": "lazy-nvim-source",
+        "lazy-vim": "lazy-vim",
         "mcp-nixos": "mcp-nixos",
         "nh": "nh",
         "nix-flatpak": "nix-flatpak",

@@ -1,5 +1,57 @@
 {
+  inputs,
+  ...
+}:
+
+{
   home.stateVersion = "26.11";
+
+  xdg.configFile = {
+    "nvim/init.lua".text = ''
+      vim.g.mapleader = " "
+      vim.g.maplocalleader = " "
+
+      local lazypath = "${inputs."lazy-nvim-source"}"
+      vim.opt.rtp:prepend(lazypath)
+
+      require("lazy").setup({
+        spec = {
+          { dir = "${inputs."lazy-vim"}", import = "lazyvim.plugins" },
+          { import = "plugins" },
+        },
+        defaults = { lazy = true, version = false },
+        install = { colorscheme = { "tokyonight", "habamax" } },
+        checker = { enabled = true },
+        performance = {
+          rtp = {
+            disabled = {
+              "netrwPlugin",
+              "tutor",
+              "man",
+            },
+          },
+        },
+      })
+    '';
+
+    "nvim/lua/plugins.lua".text = ''
+      return {
+        {
+          "LazyVim/LazyVim",
+          opts = {
+            colorscheme = "tokyonight",
+          },
+        },
+        {
+          "folke/tokyonight.nvim",
+          opts = {
+            style = "night",
+            transparent = true,
+          },
+        },
+      }
+    '';
+  };
 
   home.file.".inputrc".text = ''
     set meta-flag on
@@ -138,6 +190,28 @@
     atuin = {
       enable = true;
       enableBashIntegration = true;
+    };
+
+    neovim.enable = true;
+
+    tmux = {
+      enable = true;
+      baseIndex = 1;
+      escapeTime = 10;
+      historyLimit = 50000;
+      keyMode = "vi";
+      mouse = true;
+      prefix = "C-Space";
+      terminal = "tmux-256color";
+      extraConfig = ''
+        set -g status-position top
+        set -g status-left "#[fg=black,bg=blue,bold] #S #[default] "
+        set -g status-right "#[fg=blue]#{?pane_in_mode,COPY ,}#[fg=brightblack]#h "
+        set -g window-status-format "#[fg=brightblack] #I:#W "
+        set -g window-status-current-format "#[fg=blue,bold] #I:#W "
+        set -g pane-border-style "fg=brightblack"
+        set -g pane-active-border-style "fg=blue"
+      '';
     };
 
     git = {

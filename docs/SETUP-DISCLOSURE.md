@@ -65,7 +65,10 @@ this workstation but should not be copied to a server.
 - `/nix` is a Btrfs subvolume.
 - `/mnt/ssd` and `/mnt/hd` are mounted by UUID from ext4 filesystems.
 - Daily read-only snapshots of `/` and `/home` are stored under `/.snapshots`.
+- Daily restic backups are written to `/mnt/hd/backups/nixstation-0`.
 - Monthly Btrfs scrub and balance jobs are scheduled.
+- A weekly `systemd-analyze security` report is written to
+  `/var/log/systemd-hardening-audit.json`.
 - SMART monitoring and fstrim are enabled.
 - Disk UUIDs and LUKS UUIDs are present in the public repository. They are not
   credentials, but they do describe this machine's disk layout.

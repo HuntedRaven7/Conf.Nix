@@ -57,7 +57,11 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
   builds/containers from starving the desktop.
 - Btrfs scrub, balance, and daily read-only snapshots of `/` and `/home` are
   scheduled; snapshots stay on the encrypted btrfs pool.
-- SMART, fstrim, AppArmor, fail2ban, and PipeWire/WirePlumber are enabled.
+- SMART, fstrim, AppArmor, fail2ban, power-profiles-daemon, and
+  PipeWire/WirePlumber are enabled.
+- Restic backs up home/repo config to `/mnt/hd/backups/nixstation-0` daily.
+- A weekly systemd hardening report is written to
+  `/var/log/systemd-hardening-audit.json`.
 - NetBird runs as a hardened client with routing features enabled. Enroll with
   `netbird up` or `netbird-ui`; a setup key can later be supplied through
   `sops-nix` without committing it.
@@ -69,8 +73,14 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 ## User tooling
 
 Home Manager manages `quinn`'s bash config, Starship, bat, fzf, zoxide, atuin,
-git config, Ghostty config, and aliases. Other CLI tools are installed from
-the package modules under `modules/packages/`.
+git config, Ghostty config, tmux, LazyVim, and aliases. LazyVim is pinned via
+flake inputs and bootstraps its plugin set through lazy.nvim on first use.
+Other CLI tools are installed from the package modules under
+`modules/packages/`.
+
+Wayland utilities include grim/slurp/wl-clipboard for screenshots, swayidle +
+swaylock for idle locking, and swayosd for OSDs. Umbriel keybinds use ghostty,
+wlogout, swaylock, and the screenshot tools.
 
 ## Containers and agents
 

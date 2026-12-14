@@ -26,7 +26,10 @@
       health
       alerts
       hardening
+      hardeningAudit
       secrets
+      backups
+      power
       netbird
       homeManager
       mcpNixos
@@ -37,6 +40,7 @@
       quickshell
       sddmAutologin
       gnomeKeyring
+      waylandTools
       mediaFonts
       flatpak
       ghostty
