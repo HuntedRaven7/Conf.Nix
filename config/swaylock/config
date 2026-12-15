@@ -1,0 +1,6 @@
+font = JetBrainsMono Nerd Font 12
+color = cdd6f4
+inside-color = 1e1e2eff
+ring-color = 89b4faff
+keylet-align = middle
+show-failed-attempts = true

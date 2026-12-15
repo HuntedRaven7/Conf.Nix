@@ -1,0 +1,5 @@
+mode=drun
+show=drun
+allow_images=true
+image_size=32
+prompt=Run

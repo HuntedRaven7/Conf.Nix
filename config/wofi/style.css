@@ -1,0 +1,17 @@
+window {
+  font: "JetBrainsMono Nerd Font 11";
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #89b4fa;
+  border-radius: 10px;
+}
+
+entry {
+  padding: 8px;
+  margin: 2px;
+}
+
+entry:selected {
+  background-color: #313244;
+  color: #cdd6f4;
+}

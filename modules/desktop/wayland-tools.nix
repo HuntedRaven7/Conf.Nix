@@ -14,42 +14,9 @@
 
     home-manager.users.quinn = {
       xdg.configFile = {
-        "wofi/config".text = ''
-          mode=drun
-          show=drun
-          allow_images=true
-          image_size=32
-          prompt=Run
-        '';
-
-        "wofi/style.css".text = ''
-          window {
-            font: "JetBrainsMono Nerd Font 11";
-            background-color: #1e1e2e;
-            color: #cdd6f4;
-            border: 1px solid #89b4fa;
-            border-radius: 10px;
-          }
-
-          entry {
-            padding: 8px;
-            margin: 2px;
-          }
-
-          entry:selected {
-            background-color: #313244;
-            color: #cdd6f4;
-          }
-        '';
-
-        "swaylock/config".text = ''
-          font = JetBrainsMono Nerd Font 12
-          color = cdd6f4
-          inside-color = 1e1e2eff
-          ring-color = 89b4faff
-          keylet-align = middle
-          show-failed-attempts = true
-        '';
+        "wofi/config".source = ../../config/wofi/config;
+        "wofi/style.css".source = ../../config/wofi/style.css;
+        "swaylock/config".source = ../../config/swaylock/config;
       };
 
       systemd.user.services = {

@@ -75,9 +75,10 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 ## User tooling
 
 Home Manager manages `quinn`'s bash config, Starship, bat, fzf, zoxide, atuin,
-git config, Ghostty config, tmux, LazyVim, and aliases. LazyVim is pinned via
-flake inputs and bootstraps its plugin set through lazy.nvim on first use.
-Other CLI tools are installed from the package modules under
+git config, Ghostty, tmux, LazyVim, and aliases. Standalone configs live under
+`config/` and are referenced from `home/quinn.nix` and feature modules. LazyVim
+is pinned via flake inputs and bootstraps its plugin set through lazy.nvim on
+first use. Other CLI tools are installed from the package modules under
 `modules/packages/`.
 
 Wayland utilities include grim/slurp/wl-clipboard for screenshots, swayidle +

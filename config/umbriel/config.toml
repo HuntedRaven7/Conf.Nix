@@ -67,11 +67,12 @@ files = []
 # Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
 # https://docs.noctalia.dev/umbriel/outputs/
 #
-[output.DP-1]
+[output.HDMI-A-1]
 enabled = true
 mode = "2560x1600@60"
 position = [0, 0]
-scale = 1.25
+scale = 1.3
+hdr = "auto"
 
 # [output.DP-1]
 # mode = "2560x1440@144"
@@ -334,7 +335,7 @@ numlock_toggle = true
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+mode = "dwindle" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
 
 # What a tiled or stacking window's own maximize button does: "column" uses

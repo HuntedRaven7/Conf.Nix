@@ -22,6 +22,9 @@ unstable.
 - Generated hardware config lives in `hardware/nixstation-0/`. Do not edit
   `hardware-configuration.nix` by hand; put extra mounts in `mounts.nix` and
   regenerate the hardware file when disk layout changes.
+- Standalone application configs live under `config/` and are referenced from
+  NixOS/Home Manager modules; prefer a real config file over large inline
+  strings.
 - User-level config lives in `home/quinn.nix` and feature modules that set
   `home-manager.users.quinn.*`.
 
