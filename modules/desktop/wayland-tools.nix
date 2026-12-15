@@ -73,10 +73,7 @@
             After = [ "graphical-session.target" ];
           };
           Service = {
-            ExecStart = "${pkgs.swayidle}/bin/swayidle -w \
-              timeout 900 '${pkgs.swaylock}/bin/swaylock -f' \
-              timeout 1800 '${pkgs.systemd}/bin/systemctl suspend' \
-              before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
+            ExecStart = "${pkgs.swayidle}/bin/swayidle -w timeout 900 '${pkgs.swaylock}/bin/swaylock -f' timeout 1800 '${pkgs.systemd}/bin/systemctl suspend' before-sleep '${pkgs.swaylock}/bin/swaylock -f'";
             Restart = "on-failure";
           };
           Install.WantedBy = [ "default.target" ];
