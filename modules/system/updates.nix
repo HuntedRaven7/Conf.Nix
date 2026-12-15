@@ -61,7 +61,7 @@
             ];
             serviceConfig.Type = "oneshot";
             script = ''
-              ${nh} os switch --no-update-lock-file --flake path:${repoPath}#nixstation-0
+              ${nh} os switch --no-update-lock-file path:${repoPath}#nixstation-0
             '';
           };
         };

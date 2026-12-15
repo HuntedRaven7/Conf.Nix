@@ -121,7 +121,7 @@ commented out, so a normal rebuild does not require encrypted secrets.
 On this machine, the normal command is:
 
 ```sh
-nh os switch --no-update-lock-file --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
+nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
 ```
 
 For first-time installation, replace the generated hardware file with the

@@ -29,7 +29,7 @@ Input updates are handled by `.github/workflows/update-flake-lock.yml`:
    boot.
 5. `nixstation-boot-switch.service` runs:
    ```sh
-   nh os switch --no-update-lock-file --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
+   nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
    ```
 
 The host does not update its own lock. Do not change this unless you want
@@ -42,7 +42,7 @@ For emergency or manual work:
 ```sh
 cd /home/quinn/Projects/git/Conf.Nix
 git pull --ff-only
-nh os switch --no-update-lock-file --flake .#nixstation-0
+nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
 ```
 
 Use `nh os test` first if the change is risky.
@@ -51,7 +51,7 @@ To intentionally update inputs locally:
 
 ```sh
 nix flake update
-nh os switch --no-update-lock-file --flake .#nixstation-0
+nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
 ```
 
 Commit and push `flake.lock` afterward so the machine and repository do not

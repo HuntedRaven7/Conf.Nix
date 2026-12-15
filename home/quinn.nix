@@ -100,7 +100,7 @@
         n = "nvim";
         t = "tmux attach || tmux new -s Work";
         top = "htop";
-        nhs = "nh os switch --flake path:/home/quinn/Projects/git/Conf.Nix#nixstation-0";
+        nhs = "nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0";
         nrb = "nhs";
       };
 

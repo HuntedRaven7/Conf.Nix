@@ -149,7 +149,7 @@ nix build .#image
 
 # On the target machine:
 sudo nixos-install --flake git@github.com:HuntedRaven7/Conf.Nix#nixstation-0
-nh os switch --flake .#nixstation-0
+nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
 ```
 
 Hardware config lives in `hardware/nixstation-0/`. The generated file is
