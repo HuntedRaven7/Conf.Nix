@@ -110,9 +110,8 @@ not need to be a flake input.
   that is auto-merged. Enable **Allow auto-merge** in the repository settings;
   if branch protection requires approvals, either allow Actions to bypass or
   add an approval rule for the bot.
-- On `nixstation-0`, `nixstation-lock-pull.service` pulls the merged lock on
-  boot, then `nixstation-boot-switch.service` runs `nh os switch` with
-  `--no-update-lock-file`.
+- On `nixstation-0`, the boot lock-pull/switch services are currently commented
+  out while that flow is reworked. Use `nrb` manually until they are restored.
 - The 03:00 UTC NixOS auto-upgrade timer is explicitly disabled on
   `nixstation-0`, so this machine is never upgraded by that timer.
 

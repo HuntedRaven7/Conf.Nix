@@ -11,7 +11,6 @@
       repoPath = "/home/quinn/Projects/git/Conf.Nix";
       isNixstation = config.networking.hostName == "nixstation-0";
       gitPull = "${lib.getExe pkgs.git} -C ${repoPath} pull --ff-only";
-      nh = lib.getExe pkgs.nh;
     in
     {
       # For every other host, rebuild from the already-merged flake.lock at
@@ -38,40 +37,38 @@
             onFailure = [ "alert-failure-upgrade.service" ];
           };
 
-          # nixstation-0 gets updates from the boot pull instead of the nightly
-          # timer. The first unit only refreshes flake.lock as quinn, so the
-          # repo does not become root-owned.
-          nixstation-lock-pull = lib.mkIf isNixstation {
-            description = "Pull the auto-merged flake.lock on boot";
-            path = [
-              pkgs.git
-              pkgs.openssh
-            ];
-            wantedBy = [ "multi-user.target" ];
-            wants = [ "network-online.target" ];
-            after = [ "network-online.target" ];
-            serviceConfig = {
-              Type = "oneshot";
-              User = "quinn";
-              ExecStart = gitPull;
-            };
-          };
-
-          nixstation-boot-switch = lib.mkIf isNixstation {
-            description = "Switch nixstation-0 to the pulled flake.lock";
-            onFailure = [ "alert-failure-upgrade.service" ];
-            wantedBy = [ "multi-user.target" ];
-            wants = [ "network-online.target" ];
-            requires = [ "nixstation-lock-pull.service" ];
-            after = [
-              "network-online.target"
-              "nixstation-lock-pull.service"
-            ];
-            serviceConfig.Type = "oneshot";
-            script = ''
-              ${nh} os switch --no-update-lock-file path:${repoPath}#nixstation-0
-            '';
-          };
+          # Temporarily disabled while the lock-pull/switch flow is reworked.
+          # nixstation-0 is also excluded from the nightly autoUpgrade timer,
+          # so it will not auto-update until these units are restored.
+          #
+          # nixstation-lock-pull = lib.mkIf isNixstation {
+          #   description = "Pull the auto-merged flake.lock on boot";
+          #   path = [ pkgs.git pkgs.openssh ];
+          #   wantedBy = [ "multi-user.target" ];
+          #   wants = [ "network-online.target" ];
+          #   after = [ "network-online.target" ];
+          #   serviceConfig = {
+          #     Type = "oneshot";
+          #     User = "quinn";
+          #     ExecStart = gitPull;
+          #   };
+          # };
+          #
+          # nixstation-boot-switch = lib.mkIf isNixstation {
+          #   description = "Switch nixstation-0 to the pulled flake.lock";
+          #   onFailure = [ "alert-failure-upgrade.service" ];
+          #   wantedBy = [ "multi-user.target" ];
+          #   wants = [ "network-online.target" ];
+          #   requires = [ "nixstation-lock-pull.service" ];
+          #   after = [
+          #     "network-online.target"
+          #     "nixstation-lock-pull.service"
+          #   ];
+          #   serviceConfig.Type = "oneshot";
+          #   script = ''
+          #     nh os switch --no-update-lock-file path:${repoPath}#nixstation-0
+          #   '';
+          # };
         };
       };
     };

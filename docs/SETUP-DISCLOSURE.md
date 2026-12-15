@@ -54,7 +54,8 @@ this workstation but should not be copied to a server.
 
 - GitHub Actions updates `flake.lock` at 03:00 UTC and opens a PR that is
   auto-merged after checks.
-- `nixstation-0` pulls that merged lock at boot and switches with `nh`.
+- `nixstation-0` boot pull/switch services are currently commented out while
+  that flow is reworked; updates must be applied manually with `nrb`.
 - `nixstation-0` is explicitly excluded from the 03:00 UTC NixOS auto-upgrade
   timer, so that timer never updates this machine.
 - Host switching always uses `--no-update-lock-file`.

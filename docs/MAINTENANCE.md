@@ -25,9 +25,9 @@ Input updates are handled by `.github/workflows/update-flake-lock.yml`:
 1. Workflow runs `nix flake update` at 03:00 UTC or on demand.
 2. It opens a PR for `flake.lock`.
 3. The PR is auto-merged once checks pass.
-4. On `nixstation-0`, `nixstation-lock-pull.service` pulls the merged lock at
-   boot.
-5. `nixstation-boot-switch.service` runs:
+4. On `nixstation-0`, the boot lock-pull and switch services are currently
+   commented out in `modules/system/updates.nix` while that flow is reworked.
+   Use `nrb` manually for now:
    ```sh
    nh os switch --no-update-lock-file path:/home/quinn/Projects/git/Conf.Nix#nixstation-0
    ```
