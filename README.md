@@ -83,7 +83,10 @@ Other CLI tools are installed from the package modules under
 Wayland utilities include grim/slurp/wl-clipboard for screenshots, swayidle +
 swaylock for idle locking, swayosd for OSDs, and wofi as the app/run launcher.
 Umbriel keybinds use Ghostty for the terminal, wofi for launching apps,
-wlogout, swaylock, and the screenshot tools.
+wlogout, swaylock, and the screenshot tools. The full compositor config lives
+in `config/umbriel/config.toml`; it configures `DP-1` for 2560x1600@60 at 1.25
+scale. Change the connector name there if `umbriel outputs` reports a different
+port.
 
 ## Containers and agents
 
