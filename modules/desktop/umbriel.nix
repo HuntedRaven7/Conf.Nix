@@ -23,6 +23,8 @@
 
         keybinds = {
           "Mod+Return" = "spawn ghostty";
+          "Mod+D" = "spawn wofi --show drun";
+          "Mod+Shift+D" = "spawn wofi --show run";
           "Mod+Q" = "window-close";
           "Mod+Escape" = "session-quit";
           "Mod+Shift+L" = "spawn swaylock";

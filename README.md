@@ -80,7 +80,8 @@ Other CLI tools are installed from the package modules under
 `modules/packages/`.
 
 Wayland utilities include grim/slurp/wl-clipboard for screenshots, swayidle +
-swaylock for idle locking, and swayosd for OSDs. Umbriel keybinds use ghostty,
+swaylock for idle locking, swayosd for OSDs, and wofi as the app/run launcher.
+Umbriel keybinds use Ghostty for the terminal, wofi for launching apps,
 wlogout, swaylock, and the screenshot tools.
 
 ## Containers and agents
