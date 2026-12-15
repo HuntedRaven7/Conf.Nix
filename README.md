@@ -50,6 +50,7 @@ theme/policies, custom Nixvim setup, and machine-specific scripts.
 
 ## Hardware and stability
 
+- The host runs `pkgs.linuxPackages_latest`.
 - NVIDIA uses `hardware.nvidia.branch = "latest"` with open kernel modules.
   Set `hardware.nvidia.open = false` for pre-Turing cards, or `branch =
   "bleeding_edge"` if you want beta drivers.

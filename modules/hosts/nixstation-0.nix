@@ -50,15 +50,20 @@
       gaming
 
       # Host-specific settings.
-      {
+      ({ pkgs, ... }: {
         networking.hostName = "nixstation-0";
         networking.networkmanager = {
           enable = true;
           wifi.powersave = false;
         };
 
-        boot.loader.systemd-boot.enable = true;
-        boot.loader.efi.canTouchEfiVariables = true;
+        boot = {
+          kernelPackages = pkgs.linuxPackages_latest;
+          loader = {
+            systemd-boot.enable = true;
+            efi.canTouchEfiVariables = true;
+          };
+        };
 
         # Turn on the microcode update requested by the generated config.
         hardware.enableRedistributableFirmware = true;
@@ -74,7 +79,7 @@
           };
         };
         system.stateVersion = "26.11";
-      }
+      })
     ]);
   };
 }

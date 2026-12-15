@@ -28,6 +28,10 @@
       systemd = {
         services = {
           nixos-upgrade = {
+            path = [
+              pkgs.git
+              pkgs.openssh
+            ];
             preStart = lib.mkIf (!isNixstation) ''
               ${gitPull} || true
             '';
@@ -39,6 +43,10 @@
           # repo does not become root-owned.
           nixstation-lock-pull = lib.mkIf isNixstation {
             description = "Pull the auto-merged flake.lock on boot";
+            path = [
+              pkgs.git
+              pkgs.openssh
+            ];
             wantedBy = [ "multi-user.target" ];
             wants = [ "network-online.target" ];
             after = [ "network-online.target" ];
