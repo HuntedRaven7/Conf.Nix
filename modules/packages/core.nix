@@ -2,7 +2,6 @@
   flake.nixosModules.packagesCore = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       nh
-
       curl
       eza
       fastfetch
@@ -13,7 +12,6 @@
       htop
       btop
       jq
-      micro
       openssh
       openssl
       rsync

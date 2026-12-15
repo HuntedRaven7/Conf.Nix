@@ -6,6 +6,7 @@
       mpv
       swayimg
       yt-dlp
+      google-chrome
     ];
   };
 }
