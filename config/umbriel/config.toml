@@ -1,33 +1,14 @@
-# Umbriel starting configuration
-#
-# Copy this file to ~/.config/umbriel/config.toml. Most changes apply when the
-# file is saved. Check edits with `umbriel config validate`.
-#
-# Complete reference: https://docs.noctalia.dev/umbriel/
-#
-# Commented settings below are examples, not built-in defaults.
+# [include]
+# files = ["/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml"]
 
-# ==============================================================================
-# Includes
+# [include.optional]
+# files = []
 
-# Optional split configuration
-# https://docs.noctalia.dev/umbriel/configuration/#include
-[include]
-files = ["/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml"]
-
-[include.optional]
-files = []
-
-# ==============================================================================
-# General
-# Optional session examples. XWayland support is enabled by default.
-# https://docs.noctalia.dev/umbriel/configuration/#general
-#
 [general]
 # autostart = ["noctalia", "kitty"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
+xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
 # xwayland_xsettings = false
@@ -74,23 +55,13 @@ position = [0, 0]
 scale = 1.3
 hdr = "auto"
 
-# [output.DP-1]
-# mode = "2560x1440@144"
-# position = [0, 0]
-# scale = 1.25
-# vrr = "fullscreen"
-# hdr = "auto"
-# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
-# color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
-# sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
-
 # ==============================================================================
 # Appearance
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
 [appearance.blur]
-radius = 3
+radius = 0
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
@@ -221,7 +192,6 @@ numlock_toggle = true
 # Applications and session
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod+D" = "spawn wofi --show drun"
-"Mod+Shift+D" = "spawn wofi --show run"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -243,15 +213,10 @@ numlock_toggle = true
 "XF86MonBrightnessDown" = { action = "spawn swayosd-client --brightness lower", allow_when_locked = true }
 
 # Focus and movement
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
