@@ -8,7 +8,9 @@ The layout follows the dendritic style: small modules under `modules/` expose
 
 Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
 [docs/](docs/README.md), including the
-[setup disclosure](docs/SETUP-DISCLOSURE.md).
+[setup disclosure](docs/SETUP-DISCLOSURE.md), the
+[deployment guide](docs/DEPLOYMENT.md), and the
+[future additions backlog](docs/FUTURE-ADDITIONS.md).
 
 ## Hosts
 
@@ -30,7 +32,7 @@ Before contributing, read [AGENTS.md](AGENTS.md). Operational docs are in
 - `nixpkgs-unstable` is exposed to NixOS modules as `pkgsUnstable` and is only
   used where a package is explicitly opted in.
 - Packages are split into focused modules under `modules/packages/`:
-  `core`, `dev`, `agents`, and `media`.
+  `core`, `dev`, `cloud`, `agents`, and `media`.
 
 Desktop feature modules under `modules/features/` add Ghostty, wshowkeys,
 wlogout, OBS, Steam/gaming, and MCP-NixOS config. Ghostty is managed through
@@ -98,6 +100,25 @@ port.
 - `mcp-nixos` is installed and a ready-to-paste MCP client config is written to
   `/etc/nixos/mcp-nixos.json`.
 
+## Local cloud-native development
+
+The cloud package set includes kubectl, k9s, Helm, Kustomize, kubectx, Stern,
+Kind, OpenTofu, TFLint, terraform-docs, Trivy, Skopeo, Crane, and Cosign. Cloud
+provider CLIs are intentionally left out until a provider is selected.
+
+A single-node Kind cluster can be created on demand using the existing Docker
+daemon. Its API server is bound to localhost, and no Kubernetes service starts
+at boot:
+
+```sh
+just k8s-up
+kubectl get nodes
+just k8s-down
+```
+
+The cluster definition is in `config/kind/dev.yaml`. Creating the cluster again
+is a no-op while it exists; deleting it removes its containers and workloads.
+
 ## Flatpaks
 
 `nix-flatpak` manages system Flatpaks declaratively:
@@ -118,6 +139,10 @@ not need to be a flake input.
   out while that flow is reworked. Use `nrb` manually until they are restored.
 - The 03:00 UTC NixOS auto-upgrade timer is explicitly disabled on
   `nixstation-0`, so this machine is never upgraded by that timer.
+
+For future machines, deploy-rs is configured for three hosts. Run
+`just deploy <host>` to deploy one explicitly named host; there is no
+`deploy-all`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## CI
 

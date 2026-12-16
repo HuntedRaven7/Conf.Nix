@@ -16,8 +16,11 @@ unstable.
 - Modules live under `modules/` and expose `flake.nixosModules.<name>`.
 - Hosts live under `modules/hosts/` and compose modules into
   `flake.nixosConfigurations.<host>`.
+- Remote deployment nodes live under `modules/deploy/`; their connection
+  settings live in `config/deploy/hosts.nix`. Deploy one host at a time with
+  `just deploy <host>`.
 - Packages are split by purpose under `modules/packages/`:
-  `core`, `dev`, `agents`, and `media`.
+  `core`, `dev`, `cloud`, `agents`, and `media`.
 - Desktop/tooling features live under `modules/features/`.
 - Generated hardware config lives in `hardware/nixstation-0/`. Do not edit
   `hardware-configuration.nix` by hand; put extra mounts in `mounts.nix` and
@@ -86,7 +89,8 @@ Ask before:
 - enabling new GitHub permissions,
 - changing boot-critical disk layout,
 - changing SSH/firewall/autologin behavior,
-- adding external flake inputs with new trust implications.
+- adding external flake inputs with new trust implications. deploy-rs is the
+  approved exception and is pinned in `flake.nix`.
 
 ## Commit style
 

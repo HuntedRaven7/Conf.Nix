@@ -63,6 +63,7 @@ Package groups are under `modules/packages/`:
 
 - `core.nix` — everyday CLI and system tools
 - `dev.nix` — compilers, language servers, editors, Nix tooling
+- `cloud.nix` — Kubernetes, OpenTofu, and container supply-chain tooling
 - `agents.nix` — CLI agents, MCP, Lima, Ollama
 - `media.nix` — media players and download/viewer tools
 
@@ -88,6 +89,18 @@ For Home Manager-only features, set options under:
 ```nix
 home-manager.users.quinn.programs.<name>
 ```
+
+## Local Kubernetes development
+
+`just k8s-up` creates a single-node Kind cluster named `dev` from
+`config/kind/dev.yaml`; running it again leaves an existing cluster untouched.
+`just k8s-down` deletes the cluster. Kind uses the existing Docker daemon, so
+`quinn` must have an active session with Docker group access. No k3s, Kubernetes
+systemd service, or cloud-provider CLI is installed.
+
+The Kind API server listens only on `127.0.0.1`. Add host port mappings to the
+Kind config only when a local workload actually requires them. Cluster state is
+disposable; do not use it as the only copy of application data.
 
 ## Hardware changes
 

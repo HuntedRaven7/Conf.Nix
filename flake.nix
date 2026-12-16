@@ -27,6 +27,13 @@
     mcp-nixos.url = "github:utensils/mcp-nixos";
     nh.url = "github:nix-community/nh";
 
+    # Deployments are pinned to the current stable release and share the same
+    # nixpkgs pin as other selected packages.
+    deploy-rs = {
+      url = "github:serokell/deploy-rs/v1.0.0";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";

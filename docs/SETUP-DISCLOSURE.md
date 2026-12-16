@@ -83,6 +83,10 @@ this workstation but should not be copied to a server.
 - Lima, libvirt/QEMU, virt-manager, Docker, and Podman are installed.
 - GPU support for containers is configured through the NVIDIA container
   toolkit.
+- Kubernetes, OpenTofu, and container supply-chain CLIs are installed.
+- `just k8s-up` can create an on-demand, single-node Kind cluster using Docker.
+  Its API server binds to localhost; no Kubernetes cluster starts at boot.
+- No cloud-provider CLI is installed by default.
 
 ## CI and automation
 
@@ -116,6 +120,8 @@ commented out, so a normal rebuild does not require encrypted secrets.
 - No committed passwords, SSH keys, setup keys, tokens, or webhook URLs.
 - No Podman-to-Docker alias.
 - No local flake.lock updates by bots on the workstation.
+- No implicit or fleet-wide deployments. deploy-rs nodes are defined for three
+  hosts, but `just deploy <host>` always targets one explicitly named host.
 
 ## Applying this configuration
 

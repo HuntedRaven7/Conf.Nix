@@ -18,6 +18,7 @@
       avahi
       packagesCore
       packagesDev
+      packagesCloud
       packagesAgents
       packagesMedia
       containers
